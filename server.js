@@ -15,7 +15,7 @@ const Feedback = require('./models/Feedback');
 const app = express();
 
 /* ================= CONFIG ================= */
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 3000;
 const MONGO_URI = process.env.MONGO_URI;
 const JWT_SECRET = process.env.JWT_SECRET;
 
@@ -52,6 +52,10 @@ function requireAuth(req, res, next) {
 }
 
 /* ================= HEALTH ================= */
+app.get('/', (_, res) => {
+    res.json({ ok: true, service: 'ssk-chit-backend', message: 'API is running' });
+});
+
 app.get('/api', (_, res) => {
     res.json({ ok: true, service: 'ssk-chit-backend' });
 });
